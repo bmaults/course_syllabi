@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>MA 241 Spring 2027 Grade Calculator</title>
+  <style>
+    html { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: inherit; }
+    body { margin: 0; font: 1rem/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #111827; background: #fff; }
+    main { max-width: 76rem; padding: 0 12px; margin: 0 auto; }
+    #ma241-whatif { margin: 12px 0 !important; }
+    #ma241-whatif table th:first-child { width: 24%; }
+    #ma241-whatif :focus-visible { outline: 3px solid #005389; outline-offset: 2px; }
+    #ma241-whatif [role="region"] { padding: 4px; }
+    #ma241-whatif button:hover:not(:disabled) { background: #e9eff4 !important; }
+    #ma241-whatif [aria-invalid="true"] { border: 2px solid #991b1b !important; }
+    @media (max-width: 400px) { main { padding: 0 4px; } }
+  </style>
+</head>
+<body>
+<main>
+<section id="ma241-whatif" aria-labelledby="ma241-whatif-title" style="background: #ffffff; color: #111827; border: 1px solid #64748b; border-radius: 10px; margin: 24px 0; overflow-wrap: anywhere; line-height: 1.5;">
+  <div style="background: #e9eff4; color: #102a43; padding: 18px 20px; border-bottom: 1px solid #64748b; border-radius: 9px 9px 0 0;">
+    <h1 id="ma241-whatif-title" style="font-size: 1.5rem; line-height: 1.3; margin: 0 0 8px 0; color: #102a43;">MA 241 grade calculator</h1>
+    <p style="margin: 0;">Calculus II · Spring 2027</p>
+  </div>
+  <div style="padding: 16px;">
+    <p id="ma241-whatif-instructions" style="margin: 0 0 14px 0;">Enter percentages from 0 to 100 (for example, enter 85 for 85%), with up to two decimal places. Blank scores count as zero for a projected full-semester grade. Enter final subscores as reported in Canvas; the calculator does not add rounding or curves.</p>
+    <p style="margin-bottom: 12px;">Load an example, then change any score to experiment with different outcomes.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px 0;">
+      <button type="button" id="ma241-whatif-example1" data-action="example1" disabled style="min-height: 44px; padding: 8px 14px; border: 2px solid #005389; border-radius: 6px; background: #ffffff; color: #005389; font-size: 1rem; font-weight: 600; cursor: pointer; line-height: 1.4;">Try Test 1 example</button>
+      <button type="button" id="ma241-whatif-example2" data-action="example2" disabled style="min-height: 44px; padding: 8px 14px; border: 2px solid #005389; border-radius: 6px; background: #ffffff; color: #005389; font-size: 1rem; font-weight: 600; cursor: pointer; line-height: 1.4;">Try Test 2 example</button>
+      <button type="button" id="ma241-whatif-clear" data-action="clear" disabled style="min-height: 44px; padding: 8px 14px; border: 2px solid #005389; border-radius: 6px; background: #ffffff; color: #005389; font-size: 1rem; font-weight: 600; cursor: pointer; line-height: 1.4;">Clear all scores</button>
+    </div>
+
+    <fieldset style="min-width: 0; border: 1px solid #64748b; padding: 14px; margin: 0 0 20px 0; border-radius: 6px;">
+      <legend style="font-weight: bold; font-size: 1.1rem; padding: 0 6px; color: #102a43;">Yellowdig and WebAssign (20%)</legend>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+      <div style="flex: 1 1 10rem; min-width: 0;">
+        <label for="ma241-whatif-yd" style="display: block; font-weight: bold; margin-bottom: 5px;">Yellowdig (5%)</label>
+        <input id="ma241-whatif-yd" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Yellowdig percentage" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;">
+        <p style="margin: 6px 0 0 0; font-size: 0.95rem;">Contribution: <span id="ma241-whatif-yd-points">0</span> points</p>
+      </div>
+      <div style="flex: 1 1 10rem; min-width: 0;">
+        <label for="ma241-whatif-wa" style="display: block; font-weight: bold; margin-bottom: 5px;">WebAssign Homework (15%)</label>
+        <input id="ma241-whatif-wa" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="WebAssign Homework percentage" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;">
+        <p style="margin: 6px 0 0 0; font-size: 0.95rem;">Contribution: <span id="ma241-whatif-wa-points">0</span> points</p>
+      </div>
+      </div>
+    </fieldset>
+
+    <h2 id="ma241-whatif-test-title" style="font-size: 1.15rem; margin: 18px 0 8px 0; color: #102a43;">Test subscores (80%)</h2>
+    <p style="margin: 0 0 10px 0;">Techniques of Integration and Sequences and Series use the average of the highest two subscores. All other topics use the highest one. N/A means not tested. On small screens, scroll the table horizontally.</p>
+
+    <div role="region" aria-labelledby="ma241-whatif-test-title" tabindex="0" style="overflow-x: auto; max-width: 100%; margin: 0 0 16px 0;">
+      <table style="width: 100%; min-width: 52rem; border-collapse: collapse; table-layout: fixed; color: #111827; background: #ffffff;">
+        <caption style="caption-side: top; text-align: left; color: #102a43; font-weight: bold; padding: 5px 0 10px 0;">Scores by topic and exam</caption>
+        <thead>
+          <tr>
+              <th scope="col" style="padding: 8px; border: 1px solid #64748b; background: #e9eff4; color: #102a43; text-align: left; vertical-align: middle;">Topic and weight</th>
+              <th scope="col" style="padding: 8px; border: 1px solid #64748b; background: #e9eff4; color: #102a43; text-align: left; vertical-align: middle;">Test 1</th>
+              <th scope="col" style="padding: 8px; border: 1px solid #64748b; background: #e9eff4; color: #102a43; text-align: left; vertical-align: middle;">Test 2</th>
+              <th scope="col" style="padding: 8px; border: 1px solid #64748b; background: #e9eff4; color: #102a43; text-align: left; vertical-align: middle;">Test 3</th>
+              <th scope="col" style="padding: 8px; border: 1px solid #64748b; background: #e9eff4; color: #102a43; text-align: left; vertical-align: middle;">Final Exam</th>
+              <th scope="col" style="padding: 8px; border: 1px solid #64748b; background: #e9eff4; color: #102a43; text-align: left; vertical-align: middle;">Topic score</th>
+              <th scope="col" style="padding: 8px; border: 1px solid #64748b; background: #e9eff4; color: #102a43; text-align: left; vertical-align: middle;">Contribution (points)</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <th scope="row" style="padding: 8px; border: 1px solid #64748b; background: #e9eff4; color: #102a43; text-align: left; vertical-align: middle;">Foundations of Calculus (8%)<span style="display: block; font-weight: normal;">Keep 1</span></th>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u1-e1" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Foundations of Calculus, Test 1 subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u1-e2" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Foundations of Calculus, Test 2 subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u1-e3" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Foundations of Calculus, Test 3 subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u1-e4" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Foundations of Calculus, Final Exam subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><span id="ma241-whatif-u1-score">0%</span></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><span id="ma241-whatif-u1-points">0</span></td>
+            </tr>
+            <tr>
+              <th scope="row" style="padding: 8px; border: 1px solid #64748b; background: #e9eff4; color: #102a43; text-align: left; vertical-align: middle;">Techniques of Integration (15%)<span style="display: block; font-weight: normal;">Keep 2</span></th>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u2-e1" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Techniques of Integration, Test 1 subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u2-e2" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Techniques of Integration, Test 2 subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u2-e3" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Techniques of Integration, Test 3 subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u2-e4" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Techniques of Integration, Final Exam subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><span id="ma241-whatif-u2-score">0%</span></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><span id="ma241-whatif-u2-points">0</span></td>
+            </tr>
+            <tr>
+              <th scope="row" style="padding: 8px; border: 1px solid #64748b; background: #e9eff4; color: #102a43; text-align: left; vertical-align: middle;">Applications of Integration (12%)<span style="display: block; font-weight: normal;">Keep 1</span></th>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle; background: #f1f5f9; color: #334155;">N/A</td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u3-e2" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Applications of Integration, Test 2 subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u3-e3" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Applications of Integration, Test 3 subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u3-e4" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Applications of Integration, Final Exam subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><span id="ma241-whatif-u3-score">0%</span></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><span id="ma241-whatif-u3-points">0</span></td>
+            </tr>
+            <tr>
+              <th scope="row" style="padding: 8px; border: 1px solid #64748b; background: #e9eff4; color: #102a43; text-align: left; vertical-align: middle;">Sequences and Series (15%)<span style="display: block; font-weight: normal;">Keep 2</span></th>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle; background: #f1f5f9; color: #334155;">N/A</td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u4-e2" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Sequences and Series, Test 2 subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u4-e3" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Sequences and Series, Test 3 subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u4-e4" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Sequences and Series, Final Exam subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><span id="ma241-whatif-u4-score">0%</span></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><span id="ma241-whatif-u4-points">0</span></td>
+            </tr>
+            <tr>
+              <th scope="row" style="padding: 8px; border: 1px solid #64748b; background: #e9eff4; color: #102a43; text-align: left; vertical-align: middle;">Power Series (10%)<span style="display: block; font-weight: normal;">Keep 1</span></th>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle; background: #f1f5f9; color: #334155;">N/A</td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle; background: #f1f5f9; color: #334155;">N/A</td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u5-e3" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Power Series, Test 3 subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u5-e4" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Power Series, Final Exam subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><span id="ma241-whatif-u5-score">0%</span></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><span id="ma241-whatif-u5-points">0</span></td>
+            </tr>
+            <tr>
+              <th scope="row" style="padding: 8px; border: 1px solid #64748b; background: #e9eff4; color: #102a43; text-align: left; vertical-align: middle;">First-Order Differential Equations (12%)<span style="display: block; font-weight: normal;">Keep 1</span></th>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle; background: #f1f5f9; color: #334155;">N/A</td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle; background: #f1f5f9; color: #334155;">N/A</td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u6-e3" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="First-Order Differential Equations, Test 3 subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u6-e4" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="First-Order Differential Equations, Final Exam subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><span id="ma241-whatif-u6-score">0%</span></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><span id="ma241-whatif-u6-points">0</span></td>
+            </tr>
+            <tr>
+              <th scope="row" style="padding: 8px; border: 1px solid #64748b; background: #e9eff4; color: #102a43; text-align: left; vertical-align: middle;">Second-Order Differential Equations (8%)<span style="display: block; font-weight: normal;">Keep 1</span></th>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle; background: #f1f5f9; color: #334155;">N/A</td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle; background: #f1f5f9; color: #334155;">N/A</td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle; background: #f1f5f9; color: #334155;">N/A</td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><input id="ma241-whatif-u7-e4" type="number" min="0" max="100" step="0.01" inputmode="decimal" autocomplete="off" data-score="true" aria-label="Second-Order Differential Equations, Final Exam subscore" aria-describedby="ma241-whatif-instructions" disabled style="box-sizing: border-box; width: 100%; min-width: 0; max-width: 7rem; min-height: 44px; padding: 6px 8px; border: 1px solid #64748b; border-radius: 5px; background: #ffffff; color: #111827; font-size: 1rem; line-height: 1.4;"></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><span id="ma241-whatif-u7-score">0%</span></td>
+              <td style="padding: 8px; border: 1px solid #64748b; text-align: center; vertical-align: middle;"><span id="ma241-whatif-u7-points">0</span></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section aria-labelledby="ma241-whatif-result-title" style="padding: 16px; margin-top: 18px; background: #eef6f8; color: #102a43; border: 2px solid #005389; border-radius: 8px;">
+      <h2 id="ma241-whatif-result-title" style="margin: 0 0 12px 0; font-size: 1.1rem; color: #102a43;">Projected semester grade</h2>
+      <p style="margin: 0 0 8px 0; color: #102a43;"><strong>Coursework contribution:</strong> <span id="ma241-whatif-work">0 of 20 points</span></p>
+      <p style="margin: 0; color: #102a43;"><strong>Test contribution:</strong> <span id="ma241-whatif-tests">0 of 80 points</span></p>
+      <div role="status" aria-live="polite" aria-atomic="true" id="ma241-whatif-result" style="border-top: 1px solid #64748b; margin-top: 14px; padding-top: 14px;">
+        <p id="ma241-whatif-total" style="margin: 0; font-size: 1.5rem; font-weight: bold; line-height: 1.4;">Calculator not initialized.</p>
+        <p id="ma241-whatif-error" style="margin: 6px 0 0 0; color: #991b1b; display: none;">Please check your score entries.</p>
+      </div>
+      <p style="margin: 10px 0 0 0; color: #334155;">This is an unofficial estimate without additional rounding. Canvas may display a different current grade if it excludes ungraded assignments. This calculator does not access Canvas or save or transmit your entries.</p>
+    </section>
+    <p id="ma241-whatif-fallback" style="margin: 12px 0 0 0;">This calculator requires JavaScript. If it does not load, multiply each component score by its weight (as a decimal) and add the results.</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  "use strict";
+  function initialize() {
+    var root = document.getElementById("ma241-whatif");
+    if (!root || root.getAttribute("data-ready") === "true") return;
+    var prefix = "ma241-whatif-";
+    function byId(key) { return document.getElementById(prefix + key); }
+    // A missing optional display element must not prevent the semester grade from updating.
+    function setText(key, text) {
+      var element = byId(key);
+      if (element) element.textContent = text;
+    }
+    function showError(message) {
+      var element = byId("error");
+      if (element) {
+        element.textContent = message || "Please check your score entries.";
+        element.style.display = message ? "block" : "none";
+      }
+    }
+    var units = [
+      { weight: 8, keep: 1, exams: [1, 2, 3, 4] },
+      { weight: 15, keep: 2, exams: [1, 2, 3, 4] },
+      { weight: 12, keep: 1, exams: [2, 3, 4] },
+      { weight: 15, keep: 2, exams: [2, 3, 4] },
+      { weight: 10, keep: 1, exams: [3, 4] },
+      { weight: 12, keep: 1, exams: [3, 4] },
+      { weight: 8, keep: 1, exams: [4] }
+    ];
+    var coursework = [{ key: "yd", weight: 5 }, { key: "wa", weight: 15 }];
+    var gradeScale = [[97, "A+"], [93, "A"], [90, "A−"], [87, "B+"], [83, "B"], [80, "B−"],
+      [77, "C+"], [73, "C"], [70, "C−"], [67, "D+"], [63, "D"], [60, "D−"], [0, "F"]];
+    var inputs = Array.prototype.slice.call(root.querySelectorAll("input[data-score]"));
+    var buttons = Array.prototype.slice.call(root.querySelectorAll("button[data-action]"));
+    var displayIds = coursework.map(function (item) { return item.key + "-points"; });
+    units.forEach(function (unit, index) {
+      displayIds.push("u" + (index + 1) + "-score", "u" + (index + 1) + "-points");
+    });
+    displayIds.push("work", "tests");
+    var formatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 5, useGrouping: false });
+    function format(value) { return formatter.format(value); }
+    function formatPoints(integer) { return format(integer / 20000); }
+    function letter(integer) {
+      for (var i = 0; i < gradeScale.length; i += 1) {
+        if (integer >= gradeScale[i][0] * 20000) return gradeScale[i][1];
+      }
+      return "F";
+    }
+    function update() {
+      var errors = [];
+      var values = {};
+      inputs.forEach(function (input) {
+        var raw = input.value;
+        var cents = raw === "" ? 0 : Math.round(Number(raw) * 100);
+        // Scores are between 0 and 100; integer hundredths avoid rounding errors.
+        var bad = !input.validity.valid || !Number.isSafeInteger(cents) ||
+          cents < 0 || cents > 10000;
+        if (bad) {
+          input.setAttribute("aria-invalid", "true");
+          input.setAttribute("aria-describedby", "ma241-whatif-instructions ma241-whatif-error");
+          input.style.borderColor = "#991b1b";
+          var limit = input.hasAttribute("max") ? "0 to 100" : "a nonnegative percentage";
+          errors.push(input.getAttribute("aria-label") + ": enter " + limit + " with at most two decimal places.");
+        } else {
+          input.removeAttribute("aria-invalid");
+          input.setAttribute("aria-describedby", "ma241-whatif-instructions");
+          input.style.borderColor = "#64748b";
+          values[input.id] = cents;
+        }
+      });
+      if (errors.length) {
+        displayIds.forEach(function (key) { setText(key, "—"); });
+        setText("total", "Projected grade unavailable");
+        showError(errors.join(" "));
+        return;
+      }
+      showError("");
+      var work = 0;
+      coursework.forEach(function (component) {
+        var points = values[prefix + component.key] * 2 * component.weight;
+        setText(component.key + "-points", formatPoints(points));
+        work += points;
+      });
+      var tests = 0;
+      units.forEach(function (unit, index) {
+        var key = "u" + (index + 1);
+        var scores = unit.exams.map(function (exam) { return values[prefix + key + "-e" + exam]; });
+        scores.sort(function (a, b) { return b - a; });
+        var keptSum = scores.slice(0, unit.keep).reduce(function (sum, score) { return sum + score; }, 0);
+        // Represent each unit score in half-hundredths of a percent.
+        var unitHalfCents = keptSum * (2 / unit.keep);
+        var points = unitHalfCents * unit.weight;
+        setText(key + "-score", format(unitHalfCents / 200) + "%");
+        setText(key + "-points", formatPoints(points));
+        tests += points;
+      });
+      var total = work + tests;
+      setText("total", formatPoints(total) + "% (" + letter(total) + ")");
+      setText("work", formatPoints(work) + " of 20 points");
+      setText("tests", formatPoints(tests) + " of 80 points");
+    }
+    function loadExample(example) {
+      inputs.forEach(function (input) { input.value = ""; });
+      if (example === "example1" || example === "example2") {
+        byId("yd").value = "100";
+        byId("u1-e1").value = "100";
+        byId("u2-e1").value = "70";
+      }
+      if (example === "example2") {
+        byId("wa").value = "38";
+        byId("u1-e2").value = "80";
+        byId("u2-e2").value = "80";
+        byId("u3-e2").value = "72";
+        byId("u4-e2").value = "90";
+      }
+      update();
+    }
+    inputs.forEach(function (input) {
+      input.disabled = false;
+      input.addEventListener("input", update);
+      input.addEventListener("change", update);
+    });
+    buttons.forEach(function (button) {
+      button.disabled = false;
+      button.addEventListener("click", function () { loadExample(button.getAttribute("data-action")); });
+    });
+    update();
+    var fallback = byId("fallback");
+    if (fallback) {
+      fallback.hidden = true;
+      fallback.style.display = "none";
+    }
+    root.setAttribute("data-ready", "true");
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialize);
+  } else {
+    initialize();
+  }
+}());
+</script>
+
+</main>
+</body>
+</html>
